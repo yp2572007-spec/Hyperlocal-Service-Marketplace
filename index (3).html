@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NearServe – Hyperlocal Service Marketplace</title>
+  <meta name="description" content="Find trusted local service providers near you. Book plumbers, electricians, cleaners, tutors and more with ratings and real-time tracking." />
+  <meta name="keywords" content="hyperlocal services, home services, local providers, booking, plumber, electrician, cleaning, tutor" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ───────────────── NAVBAR ───────────────── -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Near<span>Serve</span></a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#categories">Services</a>
+      <a href="#providers">Providers</a>
+      <a href="#tracking">Track</a>
+      <a href="#admin" class="btn-nav">Admin</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#categories">Services</a>
+    <a href="#providers">Providers</a>
+    <a href="#tracking">Track</a>
+    <a href="#admin">Admin</a>
+  </div>
+</header>
+
+<!-- ───────────────── HERO ───────────────── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Trusted. Local. On Demand.</p>
+    <h1>Find the Right Service<br/><span class="accent">Near You</span></h1>
+    <p class="hero-sub">Browse verified providers, book instantly, and track your service in real time.</p>
+
+    <!-- Search + Location -->
+    <div class="search-bar">
+      <div class="search-field">
+        <span class="icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="What service do you need?" />
+      </div>
+      <div class="search-field">
+        <span class="icon">📍</span>
+        <input type="text" id="locationInput" placeholder="Enter your location" />
+      </div>
+      <button class="btn-primary" onclick="handleSearch()">Search</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><strong>2,400+</strong><span>Providers</span></div>
+      <div class="stat"><strong>18,000+</strong><span>Bookings</span></div>
+      <div class="stat"><strong>4.8★</strong><span>Avg Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="map-mock">
+      <div class="map-pin pin1">🔧</div>
+      <div class="map-pin pin2">🧹</div>
+      <div class="map-pin pin3">⚡</div>
+      <div class="map-pin pin4">📚</div>
+      <div class="pulse-ring"></div>
+      <div class="you-dot">YOU</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── CATEGORIES ───────────────── -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Browse By Need</p>
+      <h2>Service Categories</h2>
+      <p class="section-sub">Every category includes vetted, reviewed professionals ready to book today.</p>
+    </div>
+
+    <!-- Filter Row -->
+    <div class="filter-row">
+      <input type="text" id="catSearch" placeholder="Filter categories..." oninput="filterCategories()" />
+      <select id="locationFilter" onchange="filterByLocation()">
+        <option value="">All Locations</option>
+        <option>Ahmedabad</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Bangalore</option>
+        <option>Hyderabad</option>
+        <option>Pune</option>
+        <option>Chennai</option>
+      </select>
+    </div>
+
+    <div class="categories-grid" id="categoriesGrid">
+      <div class="cat-card" data-cat="plumbing" onclick="showProviders('Plumbing')">
+        <div class="cat-icon">🔧</div>
+        <h3>Plumbing</h3>
+        <p>Leaks, fittings, pipe repairs & installations</p>
+        <span class="cat-count">142 providers</span>
+      </div>
+      <div class="cat-card" data-cat="electrical" onclick="showProviders('Electrical')">
+        <div class="cat-icon">⚡</div>
+        <h3>Electrical</h3>
+        <p>Wiring, switchboards, lighting & fuse repairs</p>
+        <span class="cat-count">98 providers</span>
+      </div>
+      <div class="cat-card" data-cat="cleaning" onclick="showProviders('Cleaning')">
+        <div class="cat-icon">🧹</div>
+        <h3>Home Cleaning</h3>
+        <p>Deep clean, regular maid, post-construction</p>
+        <span class="cat-count">215 providers</span>
+      </div>
+      <div class="cat-card" data-cat="tutoring" onclick="showProviders('Tutoring')">
+        <div class="cat-icon">📚</div>
+        <h3>Tutoring</h3>
+        <p>Math, science, languages & test prep</p>
+        <span class="cat-count">187 providers</span>
+      </div>
+      <div class="cat-card" data-cat="carpentry" onclick="showProviders('Carpentry')">
+        <div class="cat-icon">🪚</div>
+        <h3>Carpentry</h3>
+        <p>Furniture assembly, repair & custom woodwork</p>
+        <span class="cat-count">76 providers</span>
+      </div>
+      <div class="cat-card" data-cat="painting" onclick="showProviders('Painting')">
+        <div class="cat-icon">🎨</div>
+        <h3>Painting</h3>
+        <p>Interior, exterior, waterproofing & textures</p>
+        <span class="cat-count">109 providers</span>
+      </div>
+      <div class="cat-card" data-cat="appliance" onclick="showProviders('Appliance Repair')">
+        <div class="cat-icon">🔌</div>
+        <h3>Appliance Repair</h3>
+        <p>AC, washing machine, fridge & microwaves</p>
+        <span class="cat-count">132 providers</span>
+      </div>
+      <div class="cat-card" data-cat="pest" onclick="showProviders('Pest Control')">
+        <div class="cat-icon">🐜</div>
+        <h3>Pest Control</h3>
+        <p>Cockroach, termite, rodent & mosquito treatment</p>
+        <span class="cat-count">54 providers</span>
+      </div>
+      <div class="cat-card" data-cat="beauty" onclick="showProviders('Beauty & Wellness')">
+        <div class="cat-icon">💆</div>
+        <h3>Beauty & Wellness</h3>
+        <p>Salon at home, massage therapy & spa</p>
+        <span class="cat-count">168 providers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── PROVIDERS ───────────────── -->
+<section class="section section-dark" id="providers">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Trusted Professionals</p>
+      <h2>Top Rated Providers</h2>
+      <p class="section-sub">Every provider is background-verified, insured & reviewed by real customers.</p>
+    </div>
+    <div class="providers-grid" id="providersGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── BOOKING FORM ───────────────── -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Get Started</p>
+      <h2>Book a Service</h2>
+      <p class="section-sub">Fill in the details and your provider will confirm within 2 hours.</p>
+    </div>
+    <div class="booking-wrap">
+      <form class="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="bName" placeholder="Ravi Sharma" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="bPhone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Category</label>
+            <select id="bCategory" required>
+              <option value="">Select category</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Home Cleaning</option>
+              <option>Tutoring</option>
+              <option>Carpentry</option>
+              <option>Painting</option>
+              <option>Appliance Repair</option>
+              <option>Pest Control</option>
+              <option>Beauty & Wellness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Provider</label>
+            <select id="bProvider">
+              <option value="">Any available</option>
+              <option>Rahul Verma</option>
+              <option>Priya Mehta</option>
+              <option>Amit Patel</option>
+              <option>Sunita Rao</option>
+              <option>Deepak Joshi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="bDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time Slot</label>
+            <select id="bTime" required>
+              <option value="">Select time</option>
+              <option>8:00 AM – 10:00 AM</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 8:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Address</label>
+          <input type="text" id="bAddress" placeholder="Flat 4B, Shapath Society, Satellite, Ahmedabad" required />
+        </div>
+        <div class="form-group full">
+          <label>Additional Notes</label>
+          <textarea id="bNotes" rows="3" placeholder="Describe the issue or special requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-wide">Confirm Booking →</button>
+      </form>
+      <div class="booking-side">
+        <div class="info-card">
+          <h4>How it Works</h4>
+          <div class="step"><span class="step-num">1</span><p>Fill the form & choose your slot</p></div>
+          <div class="step"><span class="step-num">2</span><p>Provider confirms within 2 hours</p></div>
+          <div class="step"><span class="step-num">3</span><p>Track arrival in real time</p></div>
+          <div class="step"><span class="step-num">4</span><p>Pay after service & rate provider</p></div>
+        </div>
+        <div class="info-card guarantee">
+          <h4>🛡️ NearServe Guarantee</h4>
+          <ul>
+            <li>Background-verified providers</li>
+            <li>100% satisfaction or rebook free</li>
+            <li>Transparent pricing upfront</li>
+            <li>Insured professionals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── TRACKING ───────────────── -->
+<section class="section section-alt" id="tracking">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Live Updates</p>
+      <h2>Track Your Service Request</h2>
+      <p class="section-sub">Enter your booking ID to see live status, provider ETA, and updates.</p>
+    </div>
+    <div class="track-wrap">
+      <div class="track-input-row">
+        <input type="text" id="trackId" placeholder="Enter Booking ID (e.g. NS-1042)" />
+        <button class="btn-primary" onclick="trackOrder()">Track →</button>
+      </div>
+      <div class="track-result" id="trackResult" style="display:none;">
+        <div class="track-header">
+          <div>
+            <p class="track-label">Booking ID</p>
+            <h3 id="trackIdDisplay"></h3>
+          </div>
+          <span class="track-badge" id="trackBadge"></span>
+        </div>
+        <div class="track-timeline" id="trackTimeline"></div>
+        <div class="track-provider-card" id="trackProvider"></div>
+      </div>
+      <div class="track-demo">
+        <p>Demo IDs to try: <button class="demo-id" onclick="demoTrack('NS-1042')">NS-1042</button> <button class="demo-id" onclick="demoTrack('NS-0887')">NS-0887</button> <button class="demo-id" onclick="demoTrack('NS-2201')">NS-2201</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── RATINGS ───────────────── -->
+<section class="section" id="ratings">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What Customers Say</p>
+      <h2>Ratings & Reviews</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"Rahul arrived on time, fixed our leaking pipe in under an hour. Extremely professional and clean work. Will book again!"</p>
+        <div class="reviewer"><div class="avatar">A</div><div><strong>Ananya Gupta</strong><span>Plumbing – Ahmedabad</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"Priya's cleaning service was outstanding. They used eco-friendly products and left my flat spotless. Highly recommended."</p>
+        <div class="reviewer"><div class="avatar">K</div><div><strong>Kiran Shah</strong><span>Cleaning – Mumbai</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>"Amit repaired our AC perfectly. A bit delayed on arrival but communicated proactively. Service quality was excellent."</p>
+        <div class="reviewer"><div class="avatar">R</div><div><strong>Rohan Desai</strong><span>Appliance – Pune</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"Sunita tutored my daughter in Math for 3 weeks before her board exams. Her marks jumped from 65 to 91. Incredible teacher!"</p>
+        <div class="reviewer"><div class="avatar">M</div><div><strong>Meena Joshi</strong><span>Tutoring – Delhi</span></div></div>
+      </div>
+    </div>
+    <!-- Rate Provider Form -->
+    <div class="rate-form">
+      <h3>Leave a Review</h3>
+      <div class="star-select" id="starSelect">
+        <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span>
+        <span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span>
+        <span onclick="setRating(5)">★</span>
+      </div>
+      <input type="text" id="rName" placeholder="Your name" />
+      <input type="text" id="rService" placeholder="Service received" />
+      <textarea id="rReview" rows="3" placeholder="Share your experience..."></textarea>
+      <button class="btn-primary" onclick="submitReview()">Submit Review</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── ADMIN DASHBOARD ───────────────── -->
+<section class="section section-dark" id="admin">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Control Panel</p>
+      <h2>Admin Dashboard</h2>
+    </div>
+
+    <div class="admin-login" id="adminLogin">
+      <div class="login-card">
+        <h3>Admin Login</h3>
+        <input type="text" id="adminUser" placeholder="Username" />
+        <input type="password" id="adminPass" placeholder="Password" />
+        <button class="btn-primary" onclick="adminLogin()">Login</button>
+        <p class="login-hint">Demo: admin / nearserve123</p>
+      </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel" style="display:none;">
+      <!-- KPI Cards -->
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-icon">📋</span><div><strong id="kpiRequests">47</strong><span>Total Requests</span></div></div>
+        <div class="kpi-card"><span class="kpi-icon">✅</span><div><strong id="kpiCompleted">32</strong><span>Completed</span></div></div>
+        <div class="kpi-card"><span class="kpi-icon">⏳</span><div><strong id="kpiPending">11</strong><span>Pending</span></div></div>
+        <div class="kpi-card"><span class="kpi-icon">❌</span><div><strong id="kpiCancelled">4</strong><span>Cancelled</span></div></div>
+        <div class="kpi-card"><span class="kpi-icon">👤</span><div><strong>127</strong><span>Providers</span></div></div>
+        <div class="kpi-card"><span class="kpi-icon">💰</span><div><strong>₹84,200</strong><span>Revenue MTD</span></div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('requests', this)">Service Requests</button>
+        <button class="tab-btn" onclick="switchTab('providers', this)">Manage Providers</button>
+        <button class="tab-btn" onclick="switchTab('analytics', this)">Analytics</button>
+      </div>
+
+      <!-- Requests Table -->
+      <div id="tab-requests" class="tab-pane active">
+        <div class="table-controls">
+          <input type="text" placeholder="Search requests..." oninput="filterTable(this.value)" />
+          <select onchange="filterByStatus(this.value)">
+            <option value="">All Status</option>
+            <option>Confirmed</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="requestsTable">
+            <thead>
+              <tr><th>ID</th><th>Customer</th><th>Service</th><th>Provider</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="requestsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Providers Table -->
+      <div id="tab-providers" class="tab-pane" style="display:none;">
+        <div class="table-controls">
+          <button class="btn-primary btn-sm" onclick="openAddProvider()">+ Add Provider</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Category</th><th>Location</th><th>Rating</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="providersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div id="tab-analytics" class="tab-pane" style="display:none;">
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <h4>Requests by Category</h4>
+            <div class="bar-chart" id="categoryChart"></div>
+          </div>
+          <div class="chart-card">
+            <h4>Weekly Bookings</h4>
+            <div class="line-chart" id="weekChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-outline" onclick="adminLogout()" style="margin-top:20px;">Logout</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── CONTACT ───────────────── -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">We're Here to Help</p>
+      <h2>Contact Us</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="contact-item"><span>📞</span><div><strong>Phone</strong><p>+91 98765 00000</p></div></div>
+        <div class="contact-item"><span>📧</span><div><strong>Email</strong><p>support@nearserve.in</p></div></div>
+        <div class="contact-item"><span>📍</span><div><strong>Office</strong><p>Satellite Rd, Ahmedabad, Gujarat 380015</p></div></div>
+        <div class="contact-item"><span>🕐</span><div><strong>Hours</strong><p>Mon–Sat, 8:00 AM – 8:00 PM</p></div></div>
+        <a href="tel:+919876500000" class="btn-primary contact-btn">📞 Call Now</a>
+        <a href="mailto:support@nearserve.in" class="btn-outline contact-btn">✉️ Email Us</a>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="tel" placeholder="Phone Number" />
+        <select>
+          <option>General Inquiry</option>
+          <option>Booking Issue</option>
+          <option>Become a Provider</option>
+          <option>Report a Problem</option>
+        </select>
+        <textarea rows="4" placeholder="Your message..." required></textarea>
+        <button type="submit" class="btn-primary btn-wide">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── FOOTER ───────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Near<span>Serve</span></a>
+        <p>Connecting people with trusted local service professionals across India.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#categories">Plumbing</a>
+        <a href="#categories">Electrical</a>
+        <a href="#categories">Cleaning</a>
+        <a href="#categories">Tutoring</a>
+        <a href="#categories">Pest Control</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Partner with Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#tracking">Track Request</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 NearServe. All rights reserved.</p>
+      <p>Made with ♥ in India</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ───────────────── MODALS ───────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="providerModal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div id="modalContent"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
